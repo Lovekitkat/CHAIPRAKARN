@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อมูลเบื้องต้น | โรงเรียนไชยปราการ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --sidebar-width: 280px;
+            --primary-color: #0f2d52;
+            --secondary-color: #1a5fa8;
+            --accent-color: #f5b800;
+            --bg-body: #f8fafc;
+            --text-main: #2d3748;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR NAVIGATION ===== */
+        aside {
+            width: var(--sidebar-width);
+            background: var(--primary-color);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .school-logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 20px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.2rem;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            margin: 4px 15px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .nav-link i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-link:hover,
+        .nav-item.active .nav-link {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-color);
+        }
+
+        /* Submenu */
+        .submenu {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin: 5px 10px;
+            padding: 5px 0;
+        }
+
+        .submenu a {
+            display: block;
+            padding: 10px 15px 10px 45px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .submenu a:hover {
+            color: white;
+        }
+
+        .submenu a.active {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            width: calc(100% - var(--sidebar-width));
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .content-area {
+            padding: 40px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .page-title {
+            margin-bottom: 30px;
+        }
+
+        .page-title h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title h2::before {
+            content: '';
+            width: 5px;
+            height: 30px;
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+
+        /* Info Cards Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #edf2f7;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+            border-color: var(--secondary-color);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: #f0f7ff;
+            color: var(--secondary-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .info-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .info-detail {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+
+        .motto-pali {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .motto-th {
+            font-style: italic;
+            color: #e53e3e;
+            border-left: 2px solid #fed7d7;
+            padding-left: 10px;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 25px 40px;
+            background: white;
+            border-top: 1px solid #edf2f7;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 992px) {
+            aside {
+                transform: translateX(-100%);
+            }
+
+            main {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside>
+        <div class="sidebar-header">
+            <div class="school-logo">
+                <img src="https://chaiprakarn.ac.th/wp-content/uploads/2025/08/cropped-S__9896022.jpg" alt="Logo"
+                    style="width: 100%; height: auto; border-radius: 10px;">
+            </div>
+            <h1>ไชยปราการ</h1>
+            <small style="opacity: 0.6;">CPK Information System</small>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> หน้าแรก</a>
+                </li>
+
+                <li class="nav-item has-submenu active">
+                    <a href="#" class="nav-link"><i class="fa-solid fa-school"></i> ข้อมูลโรงเรียน <i
+                            class="fa-solid fa-chevron-down" style="margin-left: auto; font-size: 0.7rem;"></i></a>
+                    <div class="submenu" style="max-height: 500px;">
+                        <a href="history.html">ประวัติโรงเรียน</a>
+                        <a href="basic-info.html"style="color: white; font-weight: bold;">ข้อมูลเบื้องต้น</a>
+                        <a href="vision.html">วิสัยทัศน์ พันธกิจ</a>
+                        <a href="strategy.html">แผนกลยุทธ์</a>
+                        <a href="structure.html">ผังโครงสร้างบริหารงาน</a>
+                        <a href="directors.html">ทำเนียบผู้บริหาร</a>
+                    </div>
+                </li>
+
+                <li class="nav-item has-submenu">
+                    <a href="#" class="nav-link"><i class="fa-solid fa-users-gears"></i> ข้อมูลบุคลากร <i
+                            class="fa-solid fa-chevron-down" style="margin-left: auto; font-size: 0.7rem;"></i></a>
+                    <div class="submenu">
+                        <a href="admin-team.html">ผู้บริหาร</a>
+                        <a href="career.html">กลุ่มสาระการงานอาชีพ</a>
+                        <a href="arts.html">กลุ่มสาระศิลปะ</a>
+                        <a href="health.html">กลุ่มสาระสุขศึกษา และพลศึกษา</a>
+                        <a href="foreign.html">กลุ่มสาระภาษาต่างประเทศ</a>
+                        <a href="math.html">กลุ่มสาระคณิตศาสตร์</a>
+                        <a href="thai.html">กลุ่มสาระภาษาไทย</a>
+                        <a href="social.html">กลุ่มสาระสังคมศึกษาฯ</a>
+                        <a href="science.html">กลุ่มสาระวิทยาศาสตร์ฯ</a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="news.html" class="nav-link"><i class="fa-solid fa-newspaper"></i> จดหมายข่าว</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link"><i class="fa-solid fa-envelope"></i> ติดต่อเรา</a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div style="font-weight: 600; color: var(--primary-color);">ข้อมูลโรงเรียน > ข้อมูลเบื้องต้น</div>
+            <div style="font-size: 0.85rem; color: #718096;"><i class="fa-regular fa-calendar"></i> วันอังคาร, พฤษภาคม
+                12, 2569</div>
+        </header>
+
+        <div class="content-area">
+            <div class="page-title">
+                <h2>ข้อมูลพื้นฐานสถานศึกษา</h2>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="card-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <div class="info-label">คติพจน์โรงเรียน</div>
+                    <div class="info-detail">
+                        <span class="motto-pali">ปญฺญา นรานํ รตฺนํ</span>
+                        <span class="motto-th">"ปัญญาเป็นแก้ววิเศษของคน"</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                    <div class="info-label">ปรัชญา</div>
+                    <div class="info-detail">
+                        ปัญญาดี กีฬาเยี่ยม เปี่ยมมารยาท สะอาดเป็นนิจ มีจิตอาสา
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <div class="info-label">เอกลักษณ์</div>
+                    <div class="info-detail">
+                        ดำรงตนบนวิถีพอเพียง
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-icon"><i class="fa-solid fa-user-check"></i></div>
+                    <div class="info-label">อัตลักษณ์</div>
+                    <div class="info-detail">
+                        มีทักษะชีวิตตามวิถีพอเพียง
+                    </div>
+                </div>
+
+                <div class="info-card" style="grid-column: span 1;">
+                    <div class="card-icon"><i class="fa-solid fa-heart"></i></div>
+                    <div class="info-label">อัตลักษณ์คุณธรรม</div>
+                    <div class="info-detail">
+                        พอเพียง วินัยดี มีจิตอาสา
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2026 <strong>โรงเรียนไชยปราการ</strong> · สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงใหม่
+        </footer>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อมูลผู้บริหาร | โรงเรียนไชยปราการ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --sidebar-width: 280px;
+            --primary-color: #0f2d52;
+            --secondary-color: #1a5fa8;
+            --accent-color: #f5b800;
+            --bg-body: #f8fafc;
+            --text-main: #2d3748;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR NAVIGATION ===== */
+        aside {
+            width: var(--sidebar-width);
+            background: var(--primary-color);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .school-logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 20px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            margin: 4px 15px;
+            list-style: none;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-color);
+        }
+
+        .submenu {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin: 5px 10px;
+            padding: 5px 0;
+        }
+
+        .submenu a {
+            display: block;
+            padding: 10px 15px 10px 45px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .submenu a:hover {
+            color: white;
+        }
+
+        .submenu a.active {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            width: calc(100% - var(--sidebar-width));
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .content-area {
+            padding: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+
+        .page-header .underline {
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* ===== EXECUTIVE CARDS ===== */
+        .exec-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .exec-card {
+            display: flex;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid #edf2f7;
+            transition: var(--transition);
+        }
+
+        .exec-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .exec-image-box {
+            flex: 0 0 300px;
+            background: #f1f5f9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exec-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .exec-card:hover .exec-image-box img {
+            transform: scale(1.05);
+        }
+
+        .exec-info {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .exec-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .exec-position {
+            display: inline-block;
+            background: #e2e8f0;
+            color: var(--secondary-color);
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .contact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            color: #4a5568;
+        }
+
+        .contact-item i {
+            width: 35px;
+            height: 35px;
+            background: #f8fafc;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: auto;
+            padding: 25px 40px;
+            background: white;
+            border-top: 1px solid #edf2f7;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 992px) {
+            aside {
+                transform: translateX(-100%);
+            }
+
+            main {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .exec-card {
+                flex-direction: column;
+            }
+
+            .exec-image-box {
+                flex: 0 0 350px;
+            }
+
+            .exec-info {
+                padding: 30px;
+                text-align: center;
+            }
+
+            .contact-item {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside>
+        <div class="sidebar-header">
+            <div class="school-logo">
+                <img src="https://chaiprakarn.ac.th/wp-content/uploads/2025/08/cropped-S__9896022.jpg" alt="Logo"
+                    style="width: 100%; border-radius: 10px;">
+            </div>
+            <h1 style="font-size: 1.2rem; margin: 0;">ไชยปราการ</h1>
+        </div>
+
+        <nav class="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> หน้าแรก</a>
+            </li>
+            <li class="nav-item">
+                <div class="submenu">
+                    <a href="history.html">ประวัติโรงเรียน</a>
+                    <a href="basic-info.html">ข้อมูลเบื้องต้น</a>
+                    <a href="vision.html">วิสัยทัศน์ พันธกิจ</a>
+                    <a href="structure.html">ผังโครงสร้างบริหารงาน</a>
+                    <a href="directors.html">ทำเนียบผู้บริหาร</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" style="color: var(--accent-color);"><i class="fa-solid fa-users-gear"></i>
+                    ข้อมูลบุคลากร</a>
+                <div class="submenu">
+                    <a href="admin-team.html" class="active">คณะผู้บริหาร</a>
+                    <a href="career.html">กลุ่มสาระการงานอาชีพ</a>
+                    <a href="arts.html">กลุ่มสาระศิลปะ</a>
+                    <a href="health.html">กลุ่มสาระสุขศึกษา/พละ</a>
+                    <a href="foreign.html">กลุ่มสาระภาษาต่างประเทศ</a>
+                    <a href="math.html">กลุ่มสาระคณิตศาสตร์</a>
+                    <a href="thai.html">กลุ่มสาระภาษาไทย</a>
+                    <a href="social.html">กลุ่มสาระสังคมศึกษา</a>
+                    <a href="science.html">กลุ่มสาระวิทยาศาสตร์/เทคโนฯ</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                    <a href="news.html" class="nav-link"><i class="fa-solid fa-newspaper"></i> จดหมายข่าว</a>
+                </li>
+            <li class="nav-item">
+                <a href="contact.html" class="nav-link"><i class="fa-solid fa-envelope"></i> ติดต่อเรา</a>
+            </li>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div style="font-weight: 600; color: var(--primary-color);">ข้อมูลบุคลากร > คณะผู้บริหาร</div>
+            <div id="current-date" style="font-size: 0.85rem; color: #718096;"></div>
+        </header>
+
+        <div class="content-area">
+            <div class="page-header">
+                <h2>คณะผู้บริหาร</h2>
+                <div class="underline"></div>
+            </div>
+
+            <div class="exec-grid">
+                <div class="exec-card">
+                    <div class="exec-image-box">
+                        <img src="https://chaiprakarn.ac.th/wp-content/uploads/2025/05/%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B8%8D%E0%B8%8D%E0%B8%B2-%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%B2-3-1.png"
+                            alt="นายอำนาจ บำเรอจิตต์">
+                    </div>
+                    <div class="exec-info">
+                        <div class="exec-name">นายอำนาจ บำเรอจิตต์</div>
+                        <div class="exec-position">ผู้อำนวยการโรงเรียนไชยปราการ</div>
+
+                        <div class="contact-list">
+                            <div class="contact-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>pondpondyrc@gmail.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>081-951-8345</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exec-card">
+                    <div class="exec-image-box">
+                        <img src="https://chaiprakarn.ac.th/wp-content/uploads/2025/05/%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B8%8D%E0%B8%8D%E0%B8%B2-%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%B2-4.png"
+                            alt="นายธีรวัฒน์ บุญทวี">
+                    </div>
+                    <div class="exec-info">
+                        <div class="exec-name">นายธีรวัฒน์ บุญทวี</div>
+                        <div class="exec-position">รองผู้อำนวยการโรงเรียนไชยปราการ</div>
+
+                        <div class="contact-list">
+                            <div class="contact-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>teerawatboon2015@gmail.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>087-185-4920</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            &copy; <span id="year"></span> <strong>โรงเรียนไชยปราการ</strong> · SEMA Chiang Mai
+        </footer>
+    </main>
+
+    <script>
+        const d = new Date();
+        document.getElementById("year").innerHTML = d.getFullYear() + 543;
+
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById("current-date").innerHTML = '<i class="fa-regular fa-calendar-days"></i> ' + d.toLocaleDateString('th-TH', options);
+    </script>
+
+</body>
+
+</html>
